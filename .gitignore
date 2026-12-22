@@ -6,3 +6,4 @@ static/app/build/
 .DS_Store
 *.log
 .env
+docs/proxy-codegeist-demo.mp4

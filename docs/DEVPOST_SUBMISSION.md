@@ -10,7 +10,10 @@
   2. **Best Atlassian MCP Integration (`rovo:mcp`)** — Exposes `create-goal`, `goal-status`, and `check-decided` via `https://mcp.atlassian.com/forge/073970b3-876e-45b7-aba6-9e50b6558fe3` paired with the open-source `SKILL.md` playbook.
   3. **Best Use of Teamwork Graph (`requestTeamworkGraph`)** — Traverses `atlassianTeamsBySpace`, `atlassianTeamMembers`, `atlassianUserInTeams`, `confluencePageContributors`, `confluencePageOwners`, `jiraWorkItemGoals`, and `atlassianGoalUpdates`.
   4. **Multi-App Compatibility (`Jira` + `Confluence`)** — Reads Confluence specs via CQL + v2 API and maintains a live **Proxy Decision Ledger** page in Confluence.
+- **GitHub Repository:** `https://github.com/priamjain/proxy-for-jira`
+- **Open-Source Agent Skill (`agentskills.io`):** `https://github.com/priamjain/proxy-for-jira/blob/main/skills/proxy-goal-playbook/SKILL.md`
 - **Forge App ID:** `ari:cloud:ecosystem::app/073970b3-876e-45b7-aba6-9e50b6558fe3`
+- **Atlassian Distribution / Judge Install Link Console:** `https://developer.atlassian.com/console/myapps/073970b3-876e-45b7-aba6-9e50b6558fe3/manage/distribution`
 - **Remote Atlassian MCP URL:** `https://mcp.atlassian.com/forge/073970b3-876e-45b7-aba6-9e50b6558fe3`
 - **Built With:** `atlassian-forge`, `jira`, `confluence`, `rovo`, `teamwork-graph`, `mcp`, `typescript`, `react`, `nodejs`, `google-gemini`
 
@@ -103,7 +106,7 @@ Because Atlassian Developer Console sharing, production install consent, and Dev
      forge install -e production --site one-atlas-boyq.atlassian.net --product confluence
      ```
 2. **Enable Judge Sharing Link in Atlassian Developer Console (1 min):**
-   - Open: `https://developer.atlassian.com/console/myapps/073970b3-876e-45b7-aba6-9e50b6558fe3/distribution`
+   - Open: `https://developer.atlassian.com/console/myapps/073970b3-876e-45b7-aba6-9e50b6558fe3/manage/distribution`
    - Set Distribution to **Sharing**, copy the **Installation Link**, and include it in your Devpost submission.
 3. **Submit on Devpost (before Dec 22, 2026 12:00 PT):**
    - Paste the **GitHub Repository URL**, **Production Sharing Install Link**, **Demo Video URL**, and the **Project Story** from Section 2 above into the Codegeist 2026 Devpost portal.

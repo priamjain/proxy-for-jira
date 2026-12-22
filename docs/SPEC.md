@@ -268,7 +268,8 @@ Exposed across:
 ## 9. Deployment & Verification Status
 
 - **Provisioned Codegeist Site:** `https://one-atlas-boyq.atlassian.net` (Jira + Confluence + Rovo Enterprise, active until `2027-03-12`)
-- **Deployed Environments:** `development` (v3.0.0, installed on Jira & Confluence) and `production` (v3.0.0)
+- **Public GitHub Repository:** `https://github.com/priamjain/proxy-for-jira`
+- **Deployed Environments:** `development` (v3.2.0, installed on Jira & Confluence) and `production` (v3.2.0)
 - **Automated Verification (`npm run check`):**
   1. Backend TypeScript strict check (`tsc --noEmit -p .`)
   2. Frontend TypeScript strict check + Vite production bundle (`static/app/build`)

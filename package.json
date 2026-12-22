@@ -1,0 +1,27 @@
+{
+  "name": "proxy-for-jira",
+  "version": "1.0.0",
+  "description": "Proxy — context-first goal teammate for Jira, Confluence, Teamwork Graph, Rovo & Atlassian MCP",
+  "main": "src/index.ts",
+  "private": true,
+  "scripts": {
+    "build:ui": "npm --prefix static/app run build",
+    "typecheck": "tsc --noEmit -p . && npm --prefix static/app exec -- tsc -p .",
+    "validate:manifest": "forge lint",
+    "test": "rm -rf .test-dist && tsc -p tsconfig.test.json && node --test .test-dist/test/proxy.test.js && rm -rf .test-dist",
+    "check": "npm run typecheck && npm run build:ui && npm run validate:manifest && npm test"
+  },
+  "author": "Priam Jain",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/events": "^3.0.12",
+    "@forge/kvs": "^2.1.4",
+    "@forge/resolver": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

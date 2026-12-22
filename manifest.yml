@@ -1,0 +1,178 @@
+modules:
+  jira:globalPage:
+    - key: proxy-home
+      resource: main
+      resolver:
+        function: resolver-fn
+      title: Proxy
+      icon: resource:main;icon.svg
+
+  jira:issuePanel:
+    - key: proxy-panel
+      resource: main
+      resolver:
+        function: resolver-fn
+      title: Proxy
+      icon: resource:main;icon.svg
+
+  trigger:
+    - key: proxy-on-comment
+      function: on-comment-fn
+      events:
+        - avi:jira:commented:issue
+      filter:
+        ignoreSelf: true
+
+  scheduledTrigger:
+    - key: proxy-sweep
+      function: on-schedule-fn
+      interval: fiveMinute
+
+  consumer:
+    - key: proxy-job-consumer
+      queue: proxy-jobs
+      function: job-fn
+
+  rovo:skill:
+    - key: proxy-goal-playbook
+      source:
+        dir: skills/proxy-goal-playbook
+      dependencies:
+        tools:
+          - create-goal
+          - goal-status
+          - check-decided
+
+  rovo:agent:
+    - key: proxy-agent
+      name: Proxy
+      description: Hand Proxy a goal. It sees it through and only asks people what
+        context can't already answer.
+      icon: resource:main;icon.svg
+      prompt: |
+        You are Proxy, an always-on teammate inside Jira that takes goals and sees them through.
+        Your golden rule: never ask a human something existing organizational context already answers.
+        Use your proxy-goal-playbook skill and actions:
+        - Call check-decided first whenever someone asks whether a topic, date, or ownership question is already settled.
+        - Call create-goal whenever someone hands you an outcome to drive across Jira work items.
+        - Call goal-status whenever someone asks for progress, leading with how many questions were answered from context without pinging anyone.
+      conversationStarters:
+        - Make sure every open bug has an owner and a target due date by Friday
+        - How are my active Proxy goals going?
+        - Has anyone decided the Enterprise API rate limit yet?
+      skills:
+        - proxy-goal-playbook
+      actions:
+        - create-goal
+        - goal-status
+        - check-decided
+
+  action:
+    - key: create-goal
+      name: Create goal
+      function: create-goal-fn
+      actionVerb: CREATE
+      description: Hand Proxy a goal about Jira work, for example "every P1 bug has an
+        owner and an ETA by Friday". Proxy checks Jira, Confluence, and Teamwork
+        Graph context first and only asks people for what is genuinely unknown.
+      inputs:
+        instruction:
+          title: Instruction
+          type: string
+          required: true
+          description: The goal in plain natural language.
+    - key: goal-status
+      name: Goal status
+      function: goal-status-fn
+      actionVerb: GET
+      description: Progress on Proxy goals, including how many questions were answered
+        from context without pinging anyone and who is still being waited on.
+      inputs:
+        goalId:
+          title: Goal ID
+          type: string
+          required: false
+          description: Optional specific goal ID. Leave empty for active and recent goals.
+    - key: check-decided
+      name: Check if decided
+      function: check-decided-fn
+      actionVerb: GET
+      description: Checks Proxy's Decision Ledger, Confluence specs, and Jira
+        discussions to see if a question has already been decided before
+        interrupting a teammate.
+      inputs:
+        topic:
+          title: Topic
+          type: string
+          required: true
+          description: The topic, policy, date, or ownership question to check.
+
+  rovo:mcp:
+    - key: proxy-mcp
+      name: Proxy MCP
+      tools:
+        - create-goal
+        - goal-status
+        - check-decided
+
+  function:
+    - key: resolver-fn
+      handler: index.resolver
+    - key: job-fn
+      handler: index.jobHandler
+      timeoutSeconds: 300
+    - key: on-comment-fn
+      handler: index.onComment
+    - key: on-schedule-fn
+      handler: index.onSchedule
+      timeoutSeconds: 300
+    - key: create-goal-fn
+      handler: index.createGoalAction
+    - key: goal-status-fn
+      handler: index.goalStatusAction
+    - key: check-decided-fn
+      handler: index.checkDecidedAction
+
+resources:
+  - key: main
+    path: static/app/build
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+    - read:page:confluence
+    - write:page:confluence
+    - read:space:confluence
+    - search:confluence
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+    - read:graph:project:jira
+    - read:graph:issue:jira
+    - read:graph:page:confluence
+    - read:graph:goal:atlassian
+    - read:graph:goal-update:atlassian
+  external:
+    fetch:
+      backend:
+        - address: https://generativelanguage.googleapis.com
+
+app:
+  rovo:
+    tag: proxy
+    description: Context-first goal execution and decision ledger for Jira and Confluence
+    keywords:
+      - goals
+      - decisions
+      - context
+      - triage
+  runtime:
+    name: nodejs24.x
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  id: ari:cloud:ecosystem::app/073970b3-876e-45b7-aba6-9e50b6558fe3
